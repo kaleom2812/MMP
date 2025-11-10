@@ -1,0 +1,290 @@
+{% load static  %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Approach</title>
+    <style>
+        body, html {
+            margin: 0;
+            padding: 0;
+            font-family: 'Times New Roman', Times, serif;
+            color: #333;
+            overflow-x: hidden;
+        }
+
+        .header-image {
+            width: 100%;
+            height: 80vh;
+            background: url({% static "all pics/my approach.jpg" %}) no-repeat center center/cover;
+            position: relative;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            border-style: solid;
+            border-width: 20px;
+            border-color: white;
+            box-sizing: border-box;
+        }
+
+        header {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            color: white;
+            text-align: center;
+        }
+
+        header h1 {
+            font-size: 3.5em;
+            background-color: rgba(0, 0, 0, 0);
+            padding: 20px;
+            border-radius: 10px;
+            margin: 0;
+        }
+
+        .navbar {
+            position: absolute;
+            width: 100%;
+            top: 20px;
+            left: 50%;
+            transform: translateX(-50%);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            z-index: 1000;
+            background-color: transparent;
+        }
+
+        .navbar ul {
+            list-style-type: none;
+            margin: 10px;
+            padding: 0;
+            display: flex;
+            align-items: center;
+        }
+
+        .navbar li {
+            margin: 0 20px;
+            position: relative;
+        }
+
+        .navbar a {
+            text-decoration: none;
+            color: white;
+            font-family: 'Times New Roman', Times, serif;
+            font-size: 1.5em;
+        }
+
+        .navbar li:hover > a {
+            color: gray;
+        }
+
+        .navbar .dropdown-content {
+            display: none;
+            position: absolute;
+            background-color: rgba(0, 0, 0, 0.8);
+            min-width: 160px;
+            box-shadow: 0px 8px 16px 0px rgba(0, 0, 0, 0.2);
+            z-index: 1;
+        }
+
+        .navbar .dropdown-content a {
+            color: white;
+            padding: 12px 16px;
+            text-decoration: none;
+            display: block;
+        }
+
+        .navbar .dropdown-content a:hover {
+            background-color: gray;
+        }
+
+        .navbar li:hover .dropdown-content {
+            display: block;
+        }
+
+        .navbar .logo {
+            color: white;
+            font-size: 1.5em;
+            font-family: 'Times New Roman', Times, serif;
+            margin: 0 40px;
+        }
+
+        .navbar .logo-img {
+            max-width: 100px; /* Adjust the max-width to control the size */
+            height: auto; /* Maintain aspect ratio */
+        }
+
+        .background-image {
+            background: url('all pics/my approach.jpg') no-repeat center center/cover;
+            padding: 50px 0; /* Adjust padding to control height of the background image area */
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+            background-color: rgba(255, 255, 255, 0.1); /* Semi-transparent white background */
+            box-shadow: 0 0 20px rgba(0, 0, 0, 0.1);
+            border-radius: 10px;
+            position: relative;
+            z-index: 1;
+        }
+
+        .faq-section {
+            margin-bottom: 30px;
+        }
+
+        .faq-section h2 {
+            font-size: 2.5em;
+            margin-bottom: 10px;
+            color: #6d6d6d;
+        }
+
+        .faq-section p {
+            font-size: 1.2em;
+            line-height: 1.6;
+            margin-bottom: 20px;
+        }
+
+        .faq-list {
+            margin: 0;
+            padding: 0;
+            list-style-type: none;
+        }
+
+        .faq-list li {
+            margin-bottom: 20px;
+        }
+
+        .faq-list details {
+            cursor: pointer;
+            border: 1px solid #ddd;
+            padding: 15px;
+            border-radius: 10px;
+            background-color: rgba(0, 0, 0, 0.1);
+        }
+
+        .faq-list summary {
+            font-size: 1.5em;
+            font-weight: bold;
+            color: #555;
+        }
+
+        .faq-list p {
+            margin-top: 10px;
+            font-size: 1.1em;
+            color: #777;
+        }
+
+        .approach-section {
+            padding: 40px 20px;
+            background-color: #f5f5f5;
+        }
+
+        .approach-section h2 {
+            font-size: 2.5em;
+            color: #6d6d6d;
+            text-align: center;
+            margin-bottom: 20px;
+        }
+
+        .approach-section p {
+            font-size: 1.2em;
+            line-height: 1.6;
+            color: #555;
+            max-width: 1200px; /* Increased max-width */
+            margin: 0 auto;
+            text-align: justify;
+            font-style: italic;
+            letter-spacing: 0.5px;
+        }
+
+        @media (max-width: 768px) {
+            header h1 {
+                font-size: 2.5em;
+                padding: 10px;
+            }
+
+            .container {
+                padding: 15px;
+            }
+
+            .faq-section h2 {
+                font-size: 2em;
+            }
+
+            .faq-list summary {
+                font-size: 1.3em;
+            }
+
+            .faq-list p {
+                font-size: 1em;
+            }
+
+            .approach-section h2 {
+                font-size: 2em;
+            }
+
+            .approach-section p {
+                font-size: 1.1em;
+            }
+        }
+    </style>
+</head>
+<body>
+    <nav class="navbar">
+        <ul>
+            <li><a href="home">Home</a></li>
+            <li>
+                <a href="#">Information</a>
+                <div class="dropdown-content">
+                    <a href="Aboutme">About</a>
+                    <a href="#">My Approach</a>
+                    <a href="FAQ">FAQ</a>
+                    <a href="investment">Investments</a>
+                </div>
+            </li>
+            <div class="logo">
+                <img src={% static "all pics\LOGO.jpg" %} alt="Logo" class="logo-img">
+            </div>
+            <li><a href="recent">Recent Stories</a></li>
+            <li><a href="Contactus">Contact Us</a></li>
+        </ul>
+    </nav>
+
+    <!-- Background Image with Centered Header -->
+    <div class="header-image">
+        <header>
+            <h1>My Approach</h1>
+        </header>
+    </div>
+
+    <!-- My Approach Section -->
+    <section class="approach-section">
+        <h2>My approach to photography is simple! I am, and always will be a storyteller.</h2>
+        <p>
+            At this point you are probably looking at a couple of photographers, all of which have beautiful work. But when it comes to choosing someone to tell your story, it’s so much more than just finding someone whose images you like. You need to love their work, their approach, and the experience.  
+
+            When it comes to documenting your day, my biggest priority is that your experience is amazing. That you feel good, you have fun, and you feel yourself. 
+
+            I let it all unfold naturally, being there to document it in a true and honest way. I am not there to make you stand awkwardly, pose unnaturally, or smile forcefully from ear to ear. I am there to capture the true emotion, relationships, and interactions between you all. 
+
+            I am here to tell YOUR story, and every couple has their own story, each deserving to be told in its own way. 
+
+            I want to capture the belly laughs, the beautiful in-between moments, the cheeky smiles you and your partner give to each other when you think no one's looking, the goofiness you fell in love with, your family being unapologetically them, the perfectly imperfect, and everything that makes you, you! 
+
+            I focus on documenting the real moments and emotions, the stuff that really matters. In years to come, you want to remember the good stuff—the feeling of being surrounded by your loved ones, the fun, the emotions, and the warm and fuzzies. 
+
+            So, for those of you who are thinking, or have fiancés or partners who are thinking, "But I really dislike having my photo taken, I feel so awkward," my style is for you!
+
+            My aim is to make you feel like you're hanging out with an old friend, having a good laugh, the occasional boogie, and some beautiful conversations. I know how daunting it can be to have your photo taken, and I totally get it. I have little tricks and techniques that will get you interacting naturally, giggling at each other, and feeling comfortable with yourselves and, of course, with me. 
+
+            So let me tell your story—the parts that really matter.
+        </p>
+    </section>
+</body>
+</html>

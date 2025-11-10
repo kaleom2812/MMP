@@ -1,0 +1,362 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FAQ | Maternity & Baby Shower Photography</title>
+    <style>
+        body, html {
+            margin: 0;
+            padding: 0;
+            font-family: 'Times New Roman', Times, serif;
+            color: #333;
+            overflow-x: hidden;
+        }
+
+        .header-image {
+            width: 100%;
+            height: 80vh;
+            background: url({% static "all pics/FAQbg3.jpg" %}) no-repeat center center/cover;
+            position: relative;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            border-style: solid;
+            border-width: 20px;
+            border-color: white;
+            box-sizing: border-box;
+        }
+
+        header {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            color: white;
+            text-align: center;
+        }
+
+        header h1 {
+            font-size: 3.5em;
+            background-color: rgba(0, 0, 0, 0);
+            padding: 20px;
+            border-radius: 10px;
+            margin: 0;
+        }
+
+        .navbar {
+            position: absolute;
+            width: 100%;
+            top: 20px;
+            left: 50%;
+            transform: translateX(-50%);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            z-index: 1000;
+            background-color: transparent;
+        }
+
+        .navbar ul {
+            list-style-type: none;
+            margin: 10px;
+            padding: 0;
+            display: flex;
+            align-items: center;
+        }
+
+        .navbar li {
+            margin: 0 20px;
+            position: relative;
+        }
+
+        .navbar a {
+            text-decoration: none;
+            color: white;
+            font-family: 'Times New Roman', Times, serif;
+            font-size: 1.5em;
+        }
+
+        .navbar li:hover > a {
+            color: gray;
+        }
+
+        .navbar .dropdown-content {
+            display: none;
+            position: absolute;
+            background-color: rgba(0, 0, 0, 0.8);
+            min-width: 160px;
+            box-shadow: 0px 8px 16px 0px rgba(0, 0, 0, 0.2);
+            z-index: 1;
+        }
+
+        .navbar .dropdown-content a {
+            color: white;
+            padding: 12px 16px;
+            text-decoration: none;
+            display: block;
+        }
+
+        .navbar .dropdown-content a:hover {
+            background-color: gray;
+        }
+
+        .navbar li:hover .dropdown-content {
+            display: block;
+        }
+
+        .navbar .logo {
+            color: white;
+            font-size: 1.5em;
+            font-family: 'Times New Roman', Times, serif;
+            margin: 0 40px;
+        }
+
+        .navbar .logo-img {
+            max-width: 100px; /* Adjust the max-width to control the size */
+            height: auto; /* Maintain aspect ratio */
+            border-radius:10px;
+        }
+
+        .background-image {
+            background: url('all pics/Tanaya kale 4.jpg') no-repeat center center/cover;
+            padding: 50px 0; /* Adjust padding to control height of the background image area */
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+            background-color: rgba(255, 255, 255, 0.1); /* Semi-transparent white background */
+            box-shadow: 0 0 20px rgba(0, 0, 0, 0.1);
+            border-radius: 10px;
+            position: relative;
+            z-index: 1;
+        }
+
+        .faq-section {
+            margin-bottom: 30px;
+        }
+
+        .faq-section h2 {
+            font-size: 2.5em;
+            margin-bottom: 10px;
+            color: #6d6d6d;
+        }
+
+        .faq-section p {
+            font-size: 1.2em;
+            line-height: 1.6;
+            margin-bottom: 20px;
+        }
+
+        .faq-list {
+            margin: 0;
+            padding: 0;
+            list-style-type: none;
+        }
+
+        .faq-list li {
+            margin-bottom: 20px;
+        }
+
+        .faq-list details {
+            cursor: pointer;
+            border: 1px solid #ddd;
+            padding: 15px;
+            border-radius: 10px;
+            background-color: rgba(0, 0, 0, 0.1);
+        }
+
+        .faq-list summary {
+            font-size: 1.5em;
+            font-weight: bold;
+            color: #555;
+        }
+
+        .faq-list p {
+            margin-top: 10px;
+            font-size: 1.1em;
+            color: #777;
+        }
+
+        @media (max-width: 768px) {
+            header h1 {
+                font-size: 2.5em;
+                padding: 10px;
+            }
+
+            .container {
+                padding: 15px;
+            }
+
+            .faq-section h2 {
+                font-size: 2em;
+            }
+
+            .faq-list summary {
+                font-size: 1.3em;
+            }
+
+            .faq-list p {
+                font-size: 1em;
+            }
+        }
+    </style>
+</head>
+<body>
+    <nav class="navbar">
+        <ul>
+            <li><a href="home">Home</a></li>
+            <li>
+                <a href="#">Information</a>
+                <div class="dropdown-content">
+                    <a href="Aboutme">About</a>
+                    <a href="myapproach">My Approach</a>
+                    <a href="FAQ">FAQ</a>
+                    <a href="investment">Investments</a>
+                </div>
+            </li>
+            <div class="logo">
+                <img src={% static "all pics/LOGO.jpg" %} alt="Logo" class="logo-img">
+            </div>
+            <li><a href="recent">Recent Stories</a></li>
+            <li><a href="Contactus">Contact Us</a></li>
+        </ul>
+    </nav>
+
+    <!-- Background Image with Centered Header -->
+    <div class="header-image">
+        <header>
+            <h1>Frequently Asked Questions</h1>
+        </header>
+    </div>
+
+    <!-- Background image behind the container -->
+     <div class="background-image">
+        <!-- Container with FAQ content -->
+        <div class="container">
+            <section class="faq-section">
+                <h2>General Questions</h2>
+                <ul class="faq-list">
+                    <li>
+                        <details>
+                            <summary>What is included in your maternity and baby shower packages?</summary>
+                            <p>Our packages are designed to capture the essence of these precious moments. Each package includes a pre-session consultation, a specified number of edited digital images, and the option to add prints or albums. We also offer a range of customization options to suit your preferences.</p>
+                        </details>
+                    </li>
+                    <li>
+                        <details>
+                            <summary>What is your style of photography?</summary>
+                            <p>My photography style is a blend of candid and posed shots, focusing on natural light and authentic moments. I aim to capture the true essence of your special day with a timeless and elegant approach.</p>
+                        </details>
+                    </li>
+                    <li>
+                        <details>
+                            <summary>What's it like being one of your couples?</summary>
+                            <p>Being one of my couples means you'll receive a personalized and stress-free experience. I strive to make you feel comfortable in front of the camera, guiding you through poses while allowing space for genuine, heartfelt moments.</p>
+                        </details>
+                    </li>
+                    <li>
+                        <details>
+                            <summary>Where can I find your prices?</summary>
+                            <p>You can find detailed pricing information on my website under the "Investments" section, or you can contact me directly for a custom quote based on your specific needs.</p>
+                        </details>
+                    </li>
+                    <li>
+                        <details>
+                            <summary>We love your work and are keen to book - What is the next step?</summary>
+                            <p>Thank you! The next step is to contact me to check availability for your preferred date. Once confirmed, we'll schedule a consultation to discuss your vision and finalize the booking.</p>
+                        </details>
+                    </li>
+                    <li>
+                        <details>
+                            <summary>Do you have any recommendations for other vendors?</summary>
+                            <p>Yes, I have a list of trusted vendors that I can recommend for your event. From florists to makeup artists, I'm happy to share contacts who align with your style and needs.</p>
+                        </details>
+                    </li>
+                    <li>
+                        <details>
+                            <summary>Do you help with planning the timeline for our day?</summary>
+                            <p>Absolutely! I believe in thorough planning to ensure a smooth and stress-free day. I will work with you to create a timeline that accommodates all the important moments you want captured.</p>
+                        </details>
+                    </li>
+                    <li>
+                        <details>
+                            <summary>Do you travel?</summary>
+                            <p>Yes, I love to travel! Whether your event is local or destination, I'm happy to discuss travel arrangements and capture your special day wherever it may be.</p>
+                        </details>
+                    </li>
+                    <li>
+                        <details>
+                            <summary>How many images will we receive?</summary>
+                            <p>The number of images varies depending on the package and length of the session. On average, you can expect to receive between 50-100 edited images for a standard session.</p>
+                        </details>
+                    </li>
+                    <li>
+                        <details>
+                            <summary>Do you backup our images?</summary>
+                            <p>Yes, I take the security of your images seriously. All images are backed up in multiple locations to ensure they are safely preserved.</p>
+                        </details>
+                    </li>
+                    <li>
+                        <details>
+                            <summary>Do you offer engagement sessions?</summary>
+                            <p>Yes, I offer engagement sessions as part of my services. It's a great opportunity to get comfortable in front of the camera and capture some beautiful moments before your big day.</p>
+                        </details>
+                    </li>
+                </ul>
+            </section>
+
+            <section class="faq-section">
+                <h2>Preparing for Your Session</h2>
+                <ul class="faq-list">
+                    <li>
+                        <details>
+                            <summary>What should I wear for my maternity or baby shower session?</summary>
+                            <p>We recommend wearing something that makes you feel beautiful and comfortable. Flowy dresses, fitted gowns, or even casual outfits can work wonderfully. We’re happy to provide wardrobe guidance based on the location and style of your session.</p>
+                        </details>
+                    </li>
+                    <li>
+                        <details>
+                            <summary>Can my partner or children be included in the session?</summary>
+                            <p>Absolutely! We encourage you to include your partner and children in the session. It’s a wonderful way to capture the love and excitement of your growing family.</p>
+                        </details>
+                    </li>
+                    <li>
+                        <details>
+                            <summary>Do you offer in-home sessions?</summary>
+                            <p>Yes, we offer in-home sessions for a more personal and intimate experience. These are perfect for capturing the warmth and comfort of your own space.</p>
+                        </details>
+                    </li>
+                </ul>
+            </section>
+
+            <section class="faq-section">
+                <h2>After Your Session</h2>
+                <ul class="faq-list">
+                    <li>
+                        <details>
+                            <summary>How long does it take to receive my photos?</summary>
+                            <p>Our typical turnaround time is 2-3 weeks for digital images. For prints and albums, it may take an additional 1-2 weeks. We take great care in editing each photo to ensure it meets our high standards.</p>
+                        </details>
+                    </li>
+                    <li>
+                        <details>
+                            <summary>Can I order additional prints or albums?</summary>
+                            <p>Yes, you can order additional prints, albums, and other products directly through our online gallery. We offer a variety of options to beautifully display your cherished memories.</p>
+                        </details>
+                    </li>
+                    <li>
+                        <details>
+                            <summary>What if I need to reschedule my session?</summary>
+                            <p>We understand that life happens. If you need to reschedule, please contact us as soon as possible. We’ll do our best to accommodate your new date.</p>
+                        </details>
+                    </li>
+                </ul>
+            </section>
+        </div>
+    </div>
+</body>
+</html> 

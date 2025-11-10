@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Investment</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+  <style>
+    .investment-header {
+      text-align: center;
+      padding: 60px 0;
+      background-color: #f8f9fa;
+    }
+    .investment-header h1 {
+      font-size: 2.5rem;
+      font-weight: bold;
+    }
+    .session-card {
+      border: 1px solid #e2e2e2;
+      border-radius: 8px;
+      overflow: hidden;
+      transition: box-shadow 0.3s;
+      height: 100%;
+    }
+    .session-card:hover {
+      box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+    }
+    .session-img {
+      width: 100%;
+      height: 250px;
+      object-fit: cover;
+    }
+    .session-body {
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      height: 100%;
+    }
+    .btn-view {
+      margin-top: 10px;
+    }
+  </style>
+</head>
+<body>
+
+  <section class="investment-header">
+    <h1>Investment</h1>
+    <p class="lead">Booking someone for your wedding, portrait, or elopement session is a meaningful investment in lifelong memories.</p>
+  </section>
+
+  <div class="container py-5">
+    <div class="row g-4">
+
+      <!-- Portrait Sessions -->
+      <div class="col-md-6 col-lg-4">
+        <div class="session-card">
+          <img src="https://via.placeholder.com/600x400?text=Portrait+Session" alt="Portrait Session" class="session-img">
+          <div class="session-body">
+            <h5>Portrait Sessions</h5>
+            <p>Session pricing starts at <strong>$840</strong>.</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Weddings -->
+      <div class="col-md-6 col-lg-4">
+        <div class="session-card">
+          <img src="https://via.placeholder.com/600x400?text=Wedding+Day" alt="Weddings" class="session-img">
+          <div class="session-body">
+            <h5>Weddings</h5>
+            <p>Offering 6, 8 or 10 hours coverage.</p>
+            <p>Start from <strong>$4550</strong> <br> Average spend is roughly <strong>$5350</strong>.</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Elopements & Micro Weddings -->
+      <div class="col-md-6 col-lg-4">
+        <div class="session-card">
+          <img src="https://via.placeholder.com/600x400?text=Elopement" alt="Elopement" class="session-img">
+          <div class="session-body">
+            <h5>Elopements & Micro Weddings</h5>
+            <p>For celebrations with 20 or less people, available midweek.</p>
+            <p>Pricing starts at <strong>$3350</strong>.</p>
+          </div>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- Contact Button -->
+    <div class="text-center mt-5">
+      <a href="Contactus.html" class="btn btn-lg btn-dark">Contact Me Here</a>
+    </div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

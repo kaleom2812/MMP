@@ -1,0 +1,236 @@
+{% load static %}
+<!DOCTYPE html>
+<html>
+<head>
+    <title>MostlyMonochromePhotography</title>
+    <style>
+        body {
+            margin: 0;
+            display:grid;
+            grid-column: auto;
+            align-items: center;
+        }
+        .logo {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            height: 70px;
+            background-color: lightgray;    
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            z-index: 2;
+        }
+        .word{
+            display:inline-block;
+            background:linear-gradient(90deg,#FFD700,#FFA500,#FFD700);
+            -webkit-background-clip:text;
+            -webkit-text-fill-color:transparent;
+            font-family:"Times New Roman";
+            font-weight:700;
+            letter-spacing:3px;
+            margin-right:50px;
+            font-size:40px
+        }
+        .sections {
+            display: flex;
+            justify-content: center;
+            width: auto;
+            height: auto;
+            flex-wrap: nowrap;
+            padding: 0;
+            margin-top: 0px;
+            height:100%;
+        }
+        .section {
+            position: relative;
+            overflow: hidden;
+            width: 600px;
+            height: auto;
+            margin-top: 70px;
+            padding: 0;
+        }
+        .section img {
+            width: 100%;
+            height: 100%;
+            filter: grayscale(100%);
+            transition: filter 0.3s, transform 0.3s;
+        }
+        .section:hover img {
+            filter: none;
+            transform: scale(1.1);
+            cursor: pointer;
+        }
+        .sectionheader {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 100%;
+            text-align: center;
+            background-color: rgba(0, 0, 0, 0.4);
+            z-index: 1;
+            height: 70px;
+            padding-top: 10px;
+        }
+        .sectiontext {
+            color: white;
+            font-family: Arial, Helvetica, sans-serif;
+            font-size: larger;
+            font-weight: bolder;
+        }
+        .Connect {
+            display: flex;
+            justify-content: space-around; /* Distribute buttons evenly */
+            position: fixed;
+            bottom: 0;
+            height: 80px;
+            width: 100%;
+            z-index: 1;
+        }
+        .Connect div {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            flex: 1; /* Ensure equal width */
+            background-color: lightgray;
+            height: 80px;
+        }
+        .Connect button {
+            width: 80%; /* Adjust as needed */
+            height: 70px;
+            border-style: solid;
+            border: none;
+            background-color: lightgray;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            transition: opacity 0.5s;
+            background-color: darkgray;
+        }
+        .Connect button:hover {
+            opacity: 0.7;
+            cursor: pointer;
+            background-color: lightblue;
+        }
+        .Connect button img {
+            width: 50px; /* Adjust image size */
+            height: 50px; /* Adjust image size */
+            margin-right: 10px; /* Add spacing between image and text */
+        }
+        @media (max-width: 1200px){
+            body {
+                align-items: flex-start;
+            }
+            .sections {
+                flex-direction: column;
+                width: 100%;
+                margin: 0;
+                margin-top: 70px;
+                align-items: center;
+                padding: 0;
+                height: inherit;
+            }
+            .section {
+                width: 100%;
+                height: auto;
+                margin: 0;
+            }
+            .section img {
+                height: auto;
+                margin-top: 0px;
+            }
+            .sectionheader {
+                top: 50%;
+                transform: translate(-50%, -50%);
+                padding-top: 0;
+                height: auto;
+                z-index: 0;
+            }
+            .section:hover img {
+                filter: none;
+                transform: scale(1.1);
+                cursor: pointer;
+            }
+            .logo {
+                z-index: 1;
+            }
+        }
+        @media (min-width: 1201px) {
+            .sections {
+                flex-wrap: nowrap;
+                height: 100%;
+            }
+            .section {
+                width: 800px; /* Increase width */
+                height: auto;
+                margin-top: 70px;
+                padding: 0;
+            }
+            .section img {
+                width: 100%;
+                height: 100%; /* Increase height */
+            }
+            .sectionheader {
+                height: 100px; /* Increase header height */
+            }
+            .sectiontext {
+                font-size: x-large; /* Increase font size */
+            }
+            .Connect button {
+                height: 70px; /* Increase button height */
+            }
+        }
+    </style>
+</head>
+<body>
+    
+    <div class="logo">
+       <span class="word">M O S T L Y</span> <span class="word">M O N O C H R O M E</span> <span class="word"> P H O T O G R A P H Y</span>
+    </div>
+    <div class="sections">
+        <div class="section Aboutme"> 
+            <a href="Aboutme"><img src="{% static "all pics\About me cover page.jpg" %}" alt="About Me"></a>
+            <div class="sectionheader">
+                <p class="sectiontext">About me</p>
+            </div>
+        </div>
+        <div class="section Approach">
+            <a href="myapproach"> <img src="{% static "all pics\Apporach.webp"%}" alt="Approach"></a>
+            <div class="sectionheader">
+                <p class="sectiontext">My Approach</p>
+            </div>
+        </div>
+        <div class="section FAQ">
+            <a href="FAQ"><img src={% static "all pics\FAQ.jpg" %} alt="FAQ"></a>
+            <div class="sectionheader">
+                <p class="sectiontext">FAQ's</p>
+            </div>
+        </div>
+        <div class="section Stories">
+            <a href="recent"><img src={% static "all pics/Stories.jpg" %} alt="Stories"></a>
+            <div class="sectionheader">
+                <p class="sectiontext">Recent Stories</p> 
+            </div>
+        </div>
+        <div class="section Investments">
+            <a href="investment"><img src={% static "all pics/Investment.webp" %} alt="Investments"></a>
+            <div class="sectionheader">
+                <p class="sectiontext">Investments</p>
+            </div>
+        </div>
+        <div class="section Contactus">
+            <a href="Contactus"><img src={% static "all pics/Contactus.jpg" %} alt="Contact Us"></a>
+            <div class="sectionheader">
+                <p class="sectiontext">Contact us</p>
+            </div>
+        </div>
+    </div>
+    <div class="Connect">
+        <div class="footerinsta"><button><a href="https://www.instagram.com/mostlymonochromephotography?igsh=dTNqOWh1c2J1ODZ4"><img src={% static "all pics/insta.webp" %} alt="Instagram"></a></button></div>
+        <div class="footerlinkedin"><button><img src={% static "all pics/linkedin.jpg" %} alt="LinkedIn">LinkedIn</button></div>
+        <div class="footerFB"><button><img src={% static "all pics/FB.jpg" %} alt="Facebook">Facebook</button></div>
+        <div class="footerlocation"><button><a href="https://maps.app.goo.gl/4MMEL4MwHuWZh82u5"><img src={% static "all pics/location.avif" %} alt="Location"></a></button></div>
+    </div>
+</body>
+</html>
